@@ -1,0 +1,58 @@
+body {
+    background-color: rgba(2, 255, 255, 0.904);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+
+    margin: 0;
+}
+
+h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+    font-size: 70px;
+}
+
+p {
+    font-family: Verdana, Geneva, Tahoma, sans-serifs;
+}
+
+.contenedor {
+    background-color: rgba(142, 255, 221, 0.603);
+    margin: auto;
+    color: rgb(8, 105, 81);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    outline-style: groove;
+    outline-color: rgb(0, 184, 184);
+
+
+    width: 100vh;
+}
+
+
+.pileta {
+    background-color: rgb(205, 226, 255);
+
+    outline-style: groove;
+    outline-color: rgb(184, 250, 255);
+
+    border-radius: 10px;
+    margin-top: 5px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+}
