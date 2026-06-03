@@ -1,0 +1,407 @@
+/* ==========================================================================
+   VARIABLES Y CONFIGURACIÓN GENERAL (lo pueden cambiar pero revisando)
+   ========================================================================== */
+:root {
+    /* Paleta de colores oficial del proyecto */
+    --azul-principal: #0088cc;
+    --celeste-agua: #00d4ff;
+    --verde-detalles: #2ecc71;
+    --gris-oscuro: #2c3e50;
+    --gris-claro: #f4f7f6;
+    --blanco: #ffffff;
+    --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Hace que el deslizado por los enlaces sea suave */
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--blanco);
+    color: var(--gris-oscuro);
+    line-height: 1.6;
+}
+
+/* Contenedor global para secciones */
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.contenedor h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    position: relative;
+    color: var(--gris-oscuro);
+}
+
+/* Subtítulos de secciones */
+.section-subtitle {
+    color: #7f8c8d;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   HEADER Y NAVEGACIÓN (Flexbox)
+   ========================================================================== */
+.main-header {
+    background-color: var(--blanco);
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    height: 50px;
+    /* Ajusta según el tamaño de su logo */
+    width: auto;
+}
+
+.main-header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.main-header nav a {
+    text-decoration: none;
+    color: var(--gris-oscuro);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.main-header nav a:hover {
+    color: var(--azul-principal);
+}
+
+/* ==========================================================================
+   HERO BANNER (Sección de Bienvenida)
+   ========================================================================== */
+.hero {
+    /* Reemplacen con una buena foto de fondo de una pileta si quieren */
+    background: linear-gradient(rgba(0, 136, 204, 0.8), rgba(44, 62, 80, 0.9)), url('pile-bg.jpg') no-repeat center center/cover;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--blanco);
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 1.5rem;
+    font-weight: 300;
+}
+
+.sub-tagline {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.8;
+}
+
+/* Botón de Llamado a la Acción (CTA) */
+.btn-cta {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--verde-detalles);
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn-cta:hover {
+    background-color: #27ae60;
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   SECCIÓN SERVICIOS
+   ========================================================================== */
+.grid-servicios {
+    display: grid;
+    /* Se adapta automáticamente: mínimo 250px por columna */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.card-servicio {
+    background-color: var(--gris-claro);
+    padding: 30px 20px;
+    border-radius: 8px;
+    border-bottom: 4px solid var(--azul-principal);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-servicio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-servicio h3 {
+    margin-bottom: 15px;
+    color: var(--azul-principal);
+}
+
+/* ==========================================================================
+   GALERÍA ANTES Y DESPUÉS
+   ========================================================================== */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card-antes-despues {
+    background: var(--blanco);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.card-antes-despues img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    /* Recorta la imagen para que rellene el espacio de forma prolija */
+    display: block;
+}
+
+.card-antes-despues figcaption {
+    padding: 15px;
+    font-weight: bold;
+    background-color: var(--gris-oscuro);
+    color: var(--blanco);
+}
+
+/* ==========================================================================
+   CONTACTO Y COBERTURA (Flexbox/Grid mixto)
+   ========================================================================== */
+.contacto-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.datos-contacto {
+    flex: 1 1 400px;
+}
+
+.datos-contacto p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.datos-contacto a {
+    color: var(--azul-principal);
+    text-decoration: none;
+}
+
+/* Contenedor del Mapa */
+.mapa-container {
+    flex: 1 1 400px;
+    height: 300px;
+}
+
+.mapa-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #e0e0e0;
+    border: 2px dashed #bdc3c7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #7f8c8d;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   BOTÓN FLOTANTE DE WHATSAPP (en la esquina)
+   ========================================================================== */
+.btn-whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 3000;
+    transition: transform 0.3s;
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.1);
+}
+
+.btn-whatsapp img {
+    width: 35px;
+    height: 35px;
+}
+
+/* ==========================================================================
+   FOOTER (Pie de página)
+   ========================================================================== */
+.main-footer {
+    background-color: var(--gris-oscuro);
+    color: #bdc3c7;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.main-footer hr {
+    border: 0;
+    border-top: 1px solid #4f5d6c;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+.main-footer a {
+    color: var(--celeste-agua);
+    text-decoration: none;
+}
+
+.main-footer a:hover {
+    text-decoration: underline;
+}
+
+.creditos-escuela {
+    font-style: italic;
+    color: #95a5a6;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Pantallas Chicas)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .contenedor h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* ==========================================================================
+   VENTANA-POLÍTICA DE PRIVACIDAD
+   ========================================================================== */
+/* El fondo de la modal que cubre toda la pantalla */
+.modal {
+    display: none;
+    /* Oculta la ventana por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Fondo negro semitransparente */
+    z-index: 4000;
+    /* Por encima de todo, incluido el header sticky y WhatsApp */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* La caja blanca con el contenido */
+.modal-contenido {
+    background-color: var(--blanco);
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    /* No pasa del 80% del alto de la pantalla */
+    position: relative;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+/* El botón 'X' para cerrar */
+.btn-cerrar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    color: #95a5a6;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-cerrar:hover {
+    color: var(--gris-oscuro);
+}
+
+.modal-contenido h2 {
+    margin-bottom: 20px;
+    color: var(--azul-principal);
+    text-align: left;
+    font-size: 1.8rem;
+}
+
+/* Contenedor del texto con scroll por si es muy largo */
+.modal-texto {
+    overflow-y: auto;
+    /* Activa la barra de scroll interna si el texto no entra */
+    padding-right: 10px;
+    text-align: left;
+}
+
+.modal-texto p {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Clase que usaremos con JavaScript para mostrar la modal */
+.modal.mostrar {
+    display: flex;
+}
